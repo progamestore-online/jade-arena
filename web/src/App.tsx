@@ -15,7 +15,7 @@ export default function App() {
   const [peers, setPeers] = useState<string[]>([]);
 
   const room = useRooms<ServerMsg, ClientMsg>({
-    gameId: 'APPNAME',
+    gameId: "jade-arena",
     roomId,
     onMessage(msg) {
       if (msg.type === 'welcome') {
@@ -36,7 +36,7 @@ export default function App() {
   }
 
   return (
-    <GameShell topbar={<GameTopbar title="APPNAME" stats={[{ label: 'Players', value: peers.length }]} />}>
+    <GameShell topbar={<GameTopbar title="Jade Arena" stats={[{ label: 'Players', value: peers.length }]} />}>
       <GameAuth />
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', gap: '1rem', padding: '2rem' }}>
         {!roomId ? (
@@ -66,7 +66,7 @@ function Lobby({ onCreate, onJoin }: { onCreate: () => void; onJoin: (id: string
   const [joinId, setJoinId] = useState('');
   return (
     <>
-      <h1 style={{ fontSize: '2rem', fontWeight: 800 }}>APPNAME</h1>
+      <h1 style={{ fontSize: '2rem', fontWeight: 800 }}>Jade Arena</h1>
       <p style={{ color: 'var(--muted)' }}>Real-time multiplayer game on ProGameStore</p>
       <GameButton variant="primary" size="lg" onClick={onCreate}>Create Room</GameButton>
       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>

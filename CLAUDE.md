@@ -1,8 +1,8 @@
-# APPNAME
+# Jade Arena
 
 A multiplayer game on ProGameStore.
 
-- Subdomain: `APPNAME.progamestore.online`
+- Subdomain: `jade-arena.progamestore.online`
 - Dev: `pnpm install && pnpm dev`
 - Build: `pnpm build`
 - Deploy: `wrangler deploy` (Workers, not Pages -- needed for Durable Objects)
