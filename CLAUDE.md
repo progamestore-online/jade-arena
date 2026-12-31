@@ -11,6 +11,7 @@ Read https://progamestore.online/skills.md before changing the game. Maintain th
 ## Architecture
 - `web/src/App.tsx`: PGS React GameShell, GameTopbar, GameAuth.
 - `web/src/arena.js`: original simulation, five heroes, 5v5 bots, three lanes, towers, minions, skills, gold and victory.
+- `web/src/heroes.js`: local CC0 KayKit models and animation playback.
 - `web/src/client.js`: Three.js rendering and responsive pointer/keyboard controls.
 - `web/test/arena.test.js`: simulation regression tests.
 - `src/worker.ts`: static SPA Worker; template RoomDO is retained but room routes disabled until a real authoritative multiplayer protocol is implemented.

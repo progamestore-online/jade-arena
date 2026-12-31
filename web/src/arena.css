@@ -3,3 +3,19 @@
 @media(max-height:580px) and (orientation:landscape){#menu{padding:12px 5vw}#menu h1{font-size:44px;margin:6px 0}.eyebrow{margin:16px 0 5px}#menu p{margin:5px 0}#hero-list{margin:12px 0;max-width:580px}#hero-list button{min-height:78px;padding:5px}.brand small{display:inline}#menu .sub{display:none}#start{padding:8px 20px}#minimap{width:76px;height:76px}#joystick{width:100px;height:100px}#skills button{width:47px;height:47px}#skills #attack{height:60px;width:60px}#skills{grid-template-columns:repeat(3,49px);grid-template-rows:50px 60px}}
 
 #game #start,#game #again{color:#102521!important;font-weight:800}
+
+#attack-status {
+  position:absolute;
+  right:0;
+  bottom:100%;
+  margin-bottom:7px;
+  padding:4px 7px;
+  border-radius:6px;
+  color:#f5e6b6;
+  background:#152629e6;
+  font-size:10px;
+  white-space:nowrap;
+}
+#skills #attack[data-attack-state="ready"] { box-shadow:0 0 18px #f6db87b0; }
+#skills #attack[data-attack-state="recovering"] { border-color:#b29968; }
+#skills #attack { touch-action:none; }
