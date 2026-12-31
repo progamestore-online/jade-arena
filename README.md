@@ -1,14 +1,5 @@
-# template-realtime
-
-## Mobile viewport defaults
-
-The app starts at device width with page zoom restricted by the viewport meta tag
-and `touch-action: pan-x pan-y` in `web/src/index.css`. The root clips horizontal
-page overflow; vertical scrolling and explicit inner scrollers remain available.
-Keep layouts responsive at 320px and put wide tables/carousels in their own scroll
-containers. Maps and game canvases can handle their own gestures.
-
-These defaults also apply when launched from the home screen. Browser or accessibility
-settings can override zoom restrictions. For an app that needs browser pinch zoom,
-remove `maximum-scale` and `user-scalable` from `web/index.html` and change the root
-`touch-action` rules to `manipulation`. Keep the app's text-size controls available.
+# Jade Arena / 玉境战场
+Original mobile-first 3D team arena prototype. Choose one of five distinct original heroes for a 5v5 bot match. Push three lanes, escort minion waves, attack towers, level up and destroy the opposing crystal. Tap/hold Attack and use three skill buttons; joystick moves on mobile. Keyboard: WASD/arrows, hold Space to attack, 1–3 skills. Spend earned gold on a stat upgrade. No real-money payments, messaging or external game assets.
+ 
+## Development
+Node 22+; `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm test`. PGS GameShell, GameTopbar and optional sign-in are integrated. This is a playable single-device bot-match implementation, not online multiplayer. Future: authenticated authoritative multiplayer and reconnect, matchmaking, improved hero models, map polish and performance.

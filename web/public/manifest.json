@@ -1,0 +1,16 @@
+{
+  "name": "Jade Arena",
+  "short_name": "Jade Arena",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#102b2a",
+  "theme_color": "#102b2a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

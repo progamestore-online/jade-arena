@@ -86,18 +86,9 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
 
-    if (url.pathname === '/api/rooms/new') {
-      if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 });
-      return Response.json({ roomId: randomId() });
-    }
-
-    const wsMatch = url.pathname.match(/^\/api\/rooms\/([a-z0-9-]+)\/ws$/);
-    if (wsMatch) {
-      const id = wsMatch[1];
-      if (!ID_RE.test(id)) return new Response('Invalid room id', { status: 400 });
-      const doId = env.ROOM.idFromName(id);
-      const obj = env.ROOM.get(doId);
-      return obj.fetch(req);
+    // Solo practice first; do not expose the template's unauthenticated relay.
+    if (url.pathname.startsWith('/api/rooms/')) {
+      return Response.json({ error: 'Online multiplayer is not available yet' }, { status: 503 });
     }
 
     if (url.pathname.startsWith('/g/')) {
