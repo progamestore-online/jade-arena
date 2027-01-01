@@ -1,0 +1,25 @@
+name: Jade Arena Release
+
+on:
+  workflow_run:
+    workflows: [Jade Arena Build]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  id-token: write
+
+concurrency:
+  group: jade-arena-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      vars.PGS_TRUSTED_PILOT_ENABLED == 'true' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id
+    uses: progamestore-online/platform/.github/workflows/pgs-trusted-release.yml@8216ef031be77ffb2853d8872734595e42464e8c
